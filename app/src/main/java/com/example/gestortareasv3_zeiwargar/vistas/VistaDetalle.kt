@@ -56,15 +56,18 @@ fun TopBarVistaDetalle(
             )
         },
         actions = {
-            IconButton(
-                onClick = {
-                    viewModel.tareaSeleccionada = null
+            if(!viewModel.pantallaAncha) {
+                IconButton(
+                    enabled = !viewModel.pantallaAncha,
+                    onClick = {
+                        viewModel.tareaSeleccionada = null
+                    }
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.baseline_arrow_back_24),
+                        contentDescription = "Ir al menú anterior"
+                    )
                 }
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.baseline_arrow_back_24),
-                    contentDescription = "Ir al menú anterior"
-                )
             }
         }
     )

@@ -112,15 +112,19 @@ fun TopBarVistaLista(
                 color = Color.Black)
         },
         actions = {
-            IconButton(
-                onClick = {
-                    viewModel.pantallaSeleccionada = ""
+            if(!viewModel.pantallaAncha) {
+
+                IconButton(
+                    enabled = !viewModel.pantallaAncha,
+                    onClick = {
+                        viewModel.pantallaSeleccionada = ""
+                    }
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.baseline_arrow_back_24),
+                        contentDescription = "Ir al menú anterior"
+                    )
                 }
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.baseline_arrow_back_24),
-                    contentDescription = "Ir al menú anterior"
-                )
             }
         }
     )

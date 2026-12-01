@@ -15,9 +15,11 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.gestortareasv3_zeiwargar.logica.TareaViewModel
 import com.example.gestortareasv3_zeiwargar.ui.theme.GestorTareasV3_zeiwargarTheme
+import com.example.gestortareasv3_zeiwargar.vistas.DualPane
 import com.example.gestortareasv3_zeiwargar.vistas.VistaConfiguracion
 import com.example.gestortareasv3_zeiwargar.vistas.VistaDetalle
 import com.example.gestortareasv3_zeiwargar.vistas.VistaLista
@@ -42,6 +44,10 @@ class MainActivity : ComponentActivity() {
 fun GestorTareasApp() {
     val viewModel: TareaViewModel = viewModel()
 
+    val isPantallaAncha = LocalConfiguration.current.screenWidthDp >= 600
+
+    viewModel.pantallaAncha = isPantallaAncha
+
     val temaOscuro = when (viewModel.tema) {
         "CLAR" -> false
         "FOSC" -> true
@@ -58,14 +64,20 @@ fun GestorTareasApp() {
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
-            if(viewModel.tareaSeleccionada != null){
-                VistaDetalle(viewModel)
-            }else {
-                when (viewModel.pantallaSeleccionada) {
-                    "" -> VistaMenuPrincipal(viewModel)
-                    "Lista" -> VistaLista(viewModel)
-                    "Configuración" -> VistaConfiguracion(viewModel)
-                }
+            when (viewModel.pantallaSeleccionada) {
+
+                "" -> VistaMenuPrincipal(viewModel)
+
+                "Lista" ->
+                    if (viewModel.pantallaAncha) {
+                        DualPane(viewModel)
+                    }else if (viewModel.tareaSeleccionada != null) {
+                        VistaDetalle(viewModel)
+                    }else {
+                        VistaLista(viewModel)
+                    }
+
+                "Configuración" -> VistaConfiguracion(viewModel)
             }
         }
     }

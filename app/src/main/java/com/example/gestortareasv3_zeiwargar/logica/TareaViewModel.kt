@@ -7,6 +7,7 @@ import androidx.annotation.RequiresApi
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -35,6 +36,8 @@ class TareaViewModel(application: Application) : AndroidViewModel(application) {
 
     var tema by mutableStateOf("SISTEMA")
         private set
+
+    var pantallaAncha by mutableStateOf(false)
 
     @RequiresApi(Build.VERSION_CODES.O)
     fun iniciar(){
