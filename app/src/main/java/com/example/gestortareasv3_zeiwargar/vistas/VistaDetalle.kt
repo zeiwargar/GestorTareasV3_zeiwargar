@@ -3,9 +3,11 @@ package com.example.gestortareasv3_zeiwargar.vistas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -14,40 +16,50 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import com.example.gestortareasv3_zeiwargar.R
 import com.example.gestortareasv3_zeiwargar.datos.Tarea
+import com.example.gestortareasv3_zeiwargar.logica.TareaViewModel
 
 @Composable
-fun vistaDetalle(
-    tarea: Tarea
-){
-    TopBarVistaDetalle()
+fun VistaDetalle(
+    viewModel : TareaViewModel
+) {
+    val tarea = viewModel.tareaSeleccionada!!
 
-    Column(
+    Scaffold(
+        topBar = { TopBarVistaDetalle(viewModel) },
         modifier = Modifier.fillMaxSize()
-    ) {
-        Text(text = "Id: ${tarea.id}")
-        Text(text = tarea.nombre)
-        Text(text = tarea.tipo)
-        Text(text = tarea.descripcion)
-        Text(text = "Última revisión: ${tarea.dateUltimaVez}")
-        Text(text = "Días de reactivación: ${tarea.diasReactivacion}")
-        Text(text = "Próxima revisión: ${tarea.dateProximaVez}")
-        Text(text = tarea.estadoTarea)
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            Text(text = "Id: ${tarea.id}")
+            Text(text = tarea.nombre)
+            Text(text = tarea.tipo)
+            Text(text = tarea.descripcion)
+            Text(text = "Última revisión: ${tarea.dateUltimaVez}")
+            Text(text = "Días de reactivación: ${tarea.diasReactivacion}")
+            Text(text = "Próxima revisión: ${tarea.dateProximaVez}")
+            Text(text = tarea.estadoTarea)
+        }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopBarVistaDetalle(
-){
+    viewModel: TareaViewModel
+) {
     TopAppBar(
         title = {
             Text(
                 text = "Detalle de la Tarea",
-                color = Color.Black)
+                color = Color.Black
+            )
         },
         actions = {
             IconButton(
-                onClick = {}
+                onClick = {
+                    viewModel.tareaSeleccionada = null
+                }
             ) {
                 Icon(
                     painter = painterResource(R.drawable.baseline_arrow_back_24),

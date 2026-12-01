@@ -2,12 +2,14 @@ package com.example.gestortareasv3_zeiwargar.vistas
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -16,40 +18,59 @@ import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.gestortareasv3_zeiwargar.GestorTareasApp
 import com.example.gestortareasv3_zeiwargar.R
 import com.example.gestortareasv3_zeiwargar.datos.Tarea
+import com.example.gestortareasv3_zeiwargar.logica.TareaViewModel
 import org.jetbrains.annotations.Async
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VistaLista(
-    listaTareas: List<Tarea>
-){
-    TopBarVistaLista()
-
-    LazyColumn(
+    viewModel: TareaViewModel
+) {
+    Scaffold(
+        topBar = { TopBarVistaLista() },
         modifier = Modifier.fillMaxSize()
-    ) {
-        items(listaTareas, key = { it.id }) { tarea ->
-            cardTarea(tarea)
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize()
+            ) {
+                items(viewModel.listaTareas, key = { it.id }) { tarea ->
+                    cardTarea(tarea, viewModel)
+                }
+            }
+        }
     }
-}
 }
 
 @Composable
 fun cardTarea(
-    tarea: Tarea
+    tarea: Tarea,
+    viewModel: TareaViewModel
 ){
     ElevatedCard(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = {})
+        modifier = Modifier
+            .padding(5.dp)
+            .fillMaxWidth()
+            .clickable(onClick = {
+                viewModel.tareaSeleccionada = tarea
+            })
     ){
         Row(
         ) {
@@ -58,22 +79,31 @@ fun cardTarea(
                 contentDescription = tarea.nombre,
                 placeholder = painterResource(R.drawable.baseline_image_24),
                 error = painterResource(R.drawable.baseline_broken_image_24),
-                modifier = Modifier.fillMaxWidth(0.25f).aspectRatio(0.7f),
+                modifier = Modifier.fillMaxWidth(0.1f).aspectRatio(0.9f),
                 contentScale = ContentScale.Crop
             )
-            Spacer(modifier = Modifier.width(6.dp))
-            Column() {
-                Text(text = tarea.nombre)
+            Spacer(modifier = Modifier.width(10.dp))
+            Column(
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                Row() {
+                    Text(
+                        text = tarea.nombre,
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = tarea.estadoTarea
+                    )
+                }
             }
+
         }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TopBarVistaLista(
-
-) {
+fun TopBarVistaLista(){
     TopAppBar(
         title = {
             Text(

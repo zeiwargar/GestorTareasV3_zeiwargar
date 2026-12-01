@@ -5,7 +5,7 @@ import androidx.annotation.RequiresApi
 import java.time.LocalDate
 
 @RequiresApi(Build.VERSION_CODES.O)
-fun cargarListaTareas(): List<Tarea> {
+fun cargarListaTareasEjemplo(): List<Tarea> {
     return listOf(
         Tarea(
             id = 1,
