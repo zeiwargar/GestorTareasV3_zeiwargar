@@ -51,21 +51,27 @@ fun VistaConfiguracion(
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 RadioButton(
                     selected = viewModel.tema == "SISTEMA",
-                    onClick = { viewModel.canviarTema("SISTEMA") }
+                    onClick = {
+                        viewModel.cambiarTema("SISTEMA")
+                    }
                 )
                 Text("Seguir el sistema")
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 RadioButton(
                     selected = viewModel.tema == "CLAR",
-                    onClick = { viewModel.canviarTema("CLAR") }
+                    onClick = {
+                        viewModel.cambiarTema("CLAR")
+                    }
                 )
                 Text("Clar")
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 RadioButton(
                     selected = viewModel.tema == "FOSC",
-                    onClick = { viewModel.canviarTema("FOSC") }
+                    onClick = {
+                        viewModel.cambiarTema("FOSC")
+                    }
                 )
                 Text("Fosc")
             }

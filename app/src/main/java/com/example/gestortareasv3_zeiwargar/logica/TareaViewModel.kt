@@ -1,15 +1,28 @@
 package com.example.gestortareasv3_zeiwargar.logica
 
+import android.app.Application
+import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.gestortareasv3_zeiwargar.datos.Tarea
 import com.example.gestortareasv3_zeiwargar.datos.cargarListaTareasEjemplo
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 
-class TareaViewModel : ViewModel(){
+
+private val Context.configuracionDataStore by preferencesDataStore(name = "configuracion")
+private val CLAVE_TEMA = stringPreferencesKey("tema")
+
+class TareaViewModel(application: Application) : AndroidViewModel(application) {
     var cargando by mutableStateOf(true)
         private set
     var mensajeError by mutableStateOf<String?>(null)
@@ -26,6 +39,7 @@ class TareaViewModel : ViewModel(){
     @RequiresApi(Build.VERSION_CODES.O)
     fun iniciar(){
         cargarListaTareas()
+        cargarTema()
         cargando = false
     }
 
@@ -35,7 +49,21 @@ class TareaViewModel : ViewModel(){
         listaTareas = cargarListaTareasEjemplo()
     }
 
-    fun canviarTema(nouTema: String) {
-        tema = nouTema
+    private fun cargarTema() {
+        viewModelScope.launch {
+            val preferencies = getApplication<Application>().configuracionDataStore.data.first()
+            tema = preferencies[CLAVE_TEMA] ?: "SISTEMA"
+        }
     }
+
+    fun cambiarTema (nuevoTema: String) {
+        tema = nuevoTema
+        viewModelScope.launch {
+            getApplication<Application>().configuracionDataStore.edit { preferencies ->
+                preferencies[CLAVE_TEMA] = nuevoTema
+            }
+        }
+    }
+
+
 }
