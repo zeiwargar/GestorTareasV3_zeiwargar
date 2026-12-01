@@ -35,13 +35,13 @@ fun DualPane(
                 modifier = Modifier.fillMaxSize()
             ) {
                 Column(
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(2f)
                 ) {
                     VistaLista(viewModel)
                 }
                 VerticalDivider()
                 Column(
-                    modifier = Modifier.weight(2f)
+                    modifier = Modifier.weight(3f)
                 ) {
                     VistaDetalle(viewModel)
                 }

@@ -86,14 +86,40 @@ fun cardTarea(
             Column(
                 modifier = Modifier.fillMaxSize(),
             ) {
-                Row() {
-                    Text(
-                        text = tarea.nombre,
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Text(
-                        text = tarea.estadoTarea
-                    )
+                Row(
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.weight(4f),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(
+                            text = tarea.nombre,
+                            maxLines = 1
+                        )
+                    }
+
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Icon(
+                            modifier = Modifier.fillMaxSize(),
+                            painter = painterResource(
+                                if (tarea.estadoTarea == "Pendiente") {
+                                    R.drawable.baseline_check_box_outline_blank_24
+                                }else if(tarea.estadoTarea == "Completada"){
+                                    R.drawable.baseline_check_box_24
+                                }else {
+                                    R.drawable.baseline_indeterminate_check_box_24
+                                }
+                            ),
+                            contentDescription = "Check de tarea completada"
+                        )
+                    }
+
                 }
             }
         }
