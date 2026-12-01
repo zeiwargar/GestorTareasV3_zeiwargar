@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">GestorTareasV3_zeiwargar</string>
+    <string name="Lista">GestorTareasV3_zeiwargar</string>
+    <string name="Configuración">GestorTareasV3_zeiwargar</string>
 </resources>

@@ -42,7 +42,7 @@ fun VistaLista(
     viewModel: TareaViewModel
 ) {
     Scaffold(
-        topBar = { TopBarVistaLista() },
+        topBar = { TopBarVistaLista(viewModel) },
         modifier = Modifier.fillMaxSize()
     ) { innerPadding ->
         Column(
@@ -96,14 +96,15 @@ fun cardTarea(
                     )
                 }
             }
-
         }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TopBarVistaLista(){
+fun TopBarVistaLista(
+    viewModel: TareaViewModel
+){
     TopAppBar(
         title = {
             Text(
@@ -112,7 +113,9 @@ fun TopBarVistaLista(){
         },
         actions = {
             IconButton(
-                onClick = {}
+                onClick = {
+                    viewModel.pantallaSeleccionada = ""
+                }
             ) {
                 Icon(
                     painter = painterResource(R.drawable.baseline_arrow_back_24),

@@ -6,21 +6,22 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.gestortareasv3_zeiwargar.datos.Tarea
-import com.example.gestortareasv3_zeiwargar.datos.cargarListaTareasEjemplo
 import com.example.gestortareasv3_zeiwargar.logica.TareaViewModel
 import com.example.gestortareasv3_zeiwargar.ui.theme.GestorTareasV3_zeiwargarTheme
+import com.example.gestortareasv3_zeiwargar.vistas.VistaConfiguracion
 import com.example.gestortareasv3_zeiwargar.vistas.VistaDetalle
 import com.example.gestortareasv3_zeiwargar.vistas.VistaLista
+import com.example.gestortareasv3_zeiwargar.vistas.VistaMenuPrincipal
 
 class MainActivity : ComponentActivity() {
     @RequiresApi(Build.VERSION_CODES.O)
@@ -38,19 +39,35 @@ class MainActivity : ComponentActivity() {
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun GestorTareasApp(
-    modifier: Modifier = Modifier
-) {
-    val viewModel : TareaViewModel = viewModel()
+fun GestorTareasApp() {
+    val viewModel: TareaViewModel = viewModel()
+
+    val temaOscuro = when (viewModel.tema) {
+        "CLAR" -> false
+        "FOSC" -> true
+        else -> isSystemInDarkTheme()
+    }
+    val gamaColores = if (temaOscuro) darkColorScheme() else lightColorScheme()
 
     LaunchedEffect(viewModel) {
         viewModel.iniciar()
     }
 
-    if(viewModel.tareaSeleccionada != null) {
-        VistaDetalle(viewModel)
-    }else {
-        VistaLista(viewModel)
+    MaterialTheme(colorScheme = gamaColores) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background
+        ) {
+            if(viewModel.tareaSeleccionada != null){
+                VistaDetalle(viewModel)
+            }else {
+                when (viewModel.pantallaSeleccionada) {
+                    "" -> VistaMenuPrincipal(viewModel)
+                    "Lista" -> VistaLista(viewModel)
+                    "Configuración" -> VistaConfiguracion(viewModel)
+                }
+            }
+        }
     }
-
 }
+

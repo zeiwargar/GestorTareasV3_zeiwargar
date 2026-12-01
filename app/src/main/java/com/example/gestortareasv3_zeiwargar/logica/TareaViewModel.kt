@@ -18,6 +18,11 @@ class TareaViewModel : ViewModel(){
         private set
     var tareaSeleccionada by mutableStateOf<Tarea?>(null)
 
+    var pantallaSeleccionada by mutableStateOf("")
+
+    var tema by mutableStateOf("SISTEMA")
+        private set
+
     @RequiresApi(Build.VERSION_CODES.O)
     fun iniciar(){
         cargarListaTareas()
@@ -28,5 +33,9 @@ class TareaViewModel : ViewModel(){
     fun cargarListaTareas(){
         cargando = true
         listaTareas = cargarListaTareasEjemplo()
+    }
+
+    fun canviarTema(nouTema: String) {
+        tema = nouTema
     }
 }
