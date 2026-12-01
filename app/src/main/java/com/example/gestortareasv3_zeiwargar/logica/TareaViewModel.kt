@@ -39,6 +39,8 @@ class TareaViewModel(application: Application) : AndroidViewModel(application) {
 
     var pantallaAncha by mutableStateOf(false)
 
+    var filtro by mutableStateOf("")
+
     @RequiresApi(Build.VERSION_CODES.O)
     fun iniciar(){
         cargarListaTareas()
@@ -66,6 +68,35 @@ class TareaViewModel(application: Application) : AndroidViewModel(application) {
                 preferencies[CLAVE_TEMA] = nuevoTema
             }
         }
+    }
+
+    fun cambiarFiltro(){
+        if (filtro == ""){
+            filtro = "COMPLETADAS"
+        }else if (filtro == "COMPLETADAS"){
+            filtro = "PENDIENTES"
+        }else{
+            filtro = ""
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun filtrar(filtro: String){
+
+        var listaFiltrada: List<Tarea>
+
+        cargarListaTareas()
+        this.filtro = filtro
+
+        if (filtro.equals("COMPLETADAS")){
+            listaFiltrada = listaTareas.filter { it.estadoTarea == "Completada" }
+        }else if(filtro == "PENDIENTES"){
+            listaFiltrada = listaTareas.filter { it.estadoTarea == "Pendiente" }
+        }else{
+            return
+        }
+
+        listaTareas = listaFiltrada
     }
 
 

@@ -2,6 +2,7 @@ package com.example.gestortareasv3_zeiwargar.vistas
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -50,6 +51,45 @@ fun VistaDetalle(
                     Text(text = "Días de reactivación: ${tarea.diasReactivacion}")
                     Text(text = "Próxima revisión: ${tarea.dateProximaVez}")
                     Text(text = tarea.estadoTarea)
+                }
+            }
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(12.dp)
+                ) {
+                    IconButton(
+                        onClick = { },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.baseline_check_box_24),
+                            contentDescription = "Completada"
+                        )
+                    }
+                    IconButton(
+                        onClick = { },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.outline_edit_note_24),
+                            contentDescription = "Editar"
+                        )
+                    }
+                    IconButton(
+                        onClick = { },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.outline_delete_24),
+                            contentDescription = "Borrar"
+                        )
+                    }
                 }
             }
         }

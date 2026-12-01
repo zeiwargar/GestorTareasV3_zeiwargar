@@ -1,5 +1,7 @@
 package com.example.gestortareasv3_zeiwargar.vistas
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -36,7 +38,7 @@ import com.example.gestortareasv3_zeiwargar.datos.Tarea
 import com.example.gestortareasv3_zeiwargar.logica.TareaViewModel
 import org.jetbrains.annotations.Async
 
-@OptIn(ExperimentalMaterial3Api::class)
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun VistaLista(
     viewModel: TareaViewModel
@@ -48,6 +50,39 @@ fun VistaLista(
         Column(
             modifier = Modifier.padding(innerPadding)
         ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(6.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Filtrar",
+                    maxLines = 1
+                )
+                IconButton(
+                    onClick = {
+                        viewModel.cambiarFiltro()
+                        viewModel.filtrar(viewModel.filtro)
+                    }
+                ) {
+                    Icon(
+                        modifier = Modifier.fillMaxSize(),
+                        painter = painterResource(
+                            if (viewModel.filtro == "PENDIENTES") {
+                                R.drawable.baseline_check_box_outline_blank_24
+                            }else if(viewModel.filtro == "COMPLETADAS"){
+                                R.drawable.baseline_check_box_24
+                            }else {
+                                R.drawable.baseline_indeterminate_check_box_24
+                            }
+                        ),
+                        contentDescription = "Check estado de tarea"
+                    )
+                }
+
+            }
             LazyColumn(
                 modifier = Modifier.fillMaxSize()
             ) {
@@ -116,7 +151,7 @@ fun cardTarea(
                                     R.drawable.baseline_indeterminate_check_box_24
                                 }
                             ),
-                            contentDescription = "Check de tarea completada"
+                            contentDescription = "Check estado de tarea"
                         )
                     }
 
