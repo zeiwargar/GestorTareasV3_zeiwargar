@@ -4,10 +4,16 @@ import android.app.Application
 import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -16,8 +22,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.gestortareasv3_zeiwargar.datos.Tarea
 import com.example.gestortareasv3_zeiwargar.datos.cargarListaTareasEjemplo
+import com.example.gestortareasv3_zeiwargar.supabase
+import io.github.jan.supabase.postgrest.from
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 
 
 private val Context.configuracionDataStore by preferencesDataStore(name = "configuracion")
@@ -41,17 +51,12 @@ class TareaViewModel(application: Application) : AndroidViewModel(application) {
 
     var filtro by mutableStateOf("")
 
-    @RequiresApi(Build.VERSION_CODES.O)
-    fun iniciar(){
-        cargarListaTareas()
-        cargarTema()
-        cargando = false
-    }
-
-    @RequiresApi(Build.VERSION_CODES.O)
-    fun cargarListaTareas(){
-        cargando = true
-        listaTareas = cargarListaTareasEjemplo()
+    fun iniciar() {
+        viewModelScope.launch {
+            cargarListaTareas()
+            cargarTema()
+            cargando = false
+        }
     }
 
     private fun cargarTema() {
@@ -61,7 +66,7 @@ class TareaViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun cambiarTema (nuevoTema: String) {
+    fun cambiarTema(nuevoTema: String) {
         tema = nuevoTema
         viewModelScope.launch {
             getApplication<Application>().configuracionDataStore.edit { preferencies ->
@@ -70,34 +75,51 @@ class TareaViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun cambiarFiltro(){
-        if (filtro == ""){
+    fun cambiarFiltro() {
+        if (filtro == "") {
             filtro = "COMPLETADAS"
-        }else if (filtro == "COMPLETADAS"){
+        } else if (filtro == "COMPLETADAS") {
             filtro = "PENDIENTES"
-        }else{
+        } else {
             filtro = ""
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
-    fun filtrar(filtro: String){
+    fun filtrar(filtro: String) {
 
-        var listaFiltrada: List<Tarea>
+            var listaFiltrada: List<Tarea>
 
-        cargarListaTareas()
-        this.filtro = filtro
+            cargarListaTareas()
+            this.filtro = filtro
 
-        if (filtro.equals("COMPLETADAS")){
-            listaFiltrada = listaTareas.filter { it.estadoTarea == "Completada" }
-        }else if(filtro == "PENDIENTES"){
-            listaFiltrada = listaTareas.filter { it.estadoTarea == "Pendiente" }
-        }else{
-            return
-        }
+            if (filtro.equals("COMPLETADAS")) {
+                listaFiltrada = listaTareas.filter { it.estadoTarea == "Completada" }
+            } else if (filtro == "PENDIENTES") {
+                listaFiltrada = listaTareas.filter { it.estadoTarea == "Pendiente" }
+            } else {
+                listaFiltrada = listaTareas
+            }
 
-        listaTareas = listaFiltrada
+            listaTareas = listaFiltrada
     }
 
+    fun cargarListaTareas() {
+
+        cargando = true
+
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                try {
+                    listaTareas = supabase.from("lista_tareas_v3")
+                        .select().decodeList<Tarea>()
+                } catch (e: Exception) {
+                    mensajeError = e.message
+                }
+            }
+        }
+
+        cargando = false
+
+    }
 
 }

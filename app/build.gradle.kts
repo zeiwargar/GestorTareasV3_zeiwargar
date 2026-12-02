@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+//    id("org.jetbrains.kotlin.plugin.compose")
+    kotlin("plugin.serialization") version "2.4.21"
 }
 
 android {
@@ -59,4 +61,9 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
 
     implementation("androidx.datastore:datastore-preferences:1.2.1")
+
+//    implementation("io.github.jan-tennert.supabase:supabase-kt:VERSION")
+    implementation(platform("io.github.jan-tennert.supabase:bom:3.9.0"))
+    implementation("io.github.jan-tennert.supabase:postgrest-kt")
+    implementation("io.ktor:ktor-client-android:3.6.1")
 }

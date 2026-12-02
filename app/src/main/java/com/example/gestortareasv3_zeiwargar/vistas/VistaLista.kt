@@ -38,7 +38,6 @@ import com.example.gestortareasv3_zeiwargar.datos.Tarea
 import com.example.gestortareasv3_zeiwargar.logica.TareaViewModel
 import org.jetbrains.annotations.Async
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun VistaLista(
     viewModel: TareaViewModel
@@ -47,47 +46,53 @@ fun VistaLista(
         topBar = { TopBarVistaLista(viewModel) },
         modifier = Modifier.fillMaxSize()
     ) { innerPadding ->
-        Column(
-            modifier = Modifier.padding(innerPadding)
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(6.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Filtrar",
-                    maxLines = 1
-                )
-                IconButton(
-                    onClick = {
-                        viewModel.cambiarFiltro()
-                        viewModel.filtrar(viewModel.filtro)
-                    }
-                ) {
-                    Icon(
-                        modifier = Modifier.fillMaxSize(),
-                        painter = painterResource(
-                            if (viewModel.filtro == "PENDIENTES") {
-                                R.drawable.baseline_check_box_outline_blank_24
-                            }else if(viewModel.filtro == "COMPLETADAS"){
-                                R.drawable.baseline_check_box_24
-                            }else {
-                                R.drawable.baseline_indeterminate_check_box_24
-                            }
-                        ),
-                        contentDescription = "Check estado de tarea"
-                    )
-                }
 
-            }
-            LazyColumn(
-                modifier = Modifier.fillMaxSize()
+        if (viewModel.cargando){
+            Text("Cargando")
+        }else {
+
+            Column(
+                modifier = Modifier.padding(innerPadding)
             ) {
-                items(viewModel.listaTareas, key = { it.id }) { tarea ->
-                    cardTarea(tarea, viewModel)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Filtrar",
+                        maxLines = 1
+                    )
+                    IconButton(
+                        onClick = {
+                            viewModel.cambiarFiltro()
+                            viewModel.filtrar(viewModel.filtro)
+                        }
+                    ) {
+                        Icon(
+                            modifier = Modifier.fillMaxSize(),
+                            painter = painterResource(
+                                if (viewModel.filtro == "PENDIENTES") {
+                                    R.drawable.baseline_check_box_outline_blank_24
+                                } else if (viewModel.filtro == "COMPLETADAS") {
+                                    R.drawable.baseline_check_box_24
+                                } else {
+                                    R.drawable.baseline_indeterminate_check_box_24
+                                }
+                            ),
+                            contentDescription = "Check estado de tarea"
+                        )
+                    }
+
+                }
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    items(viewModel.listaTareas, key = { it.id }) { tarea ->
+                        CardTarea(tarea, viewModel)
+                    }
                 }
             }
         }
@@ -95,7 +100,7 @@ fun VistaLista(
 }
 
 @Composable
-fun cardTarea(
+fun CardTarea(
     tarea: Tarea,
     viewModel: TareaViewModel
 ){
@@ -154,7 +159,6 @@ fun cardTarea(
                             contentDescription = "Check estado de tarea"
                         )
                     }
-
                 }
             }
         }
@@ -173,8 +177,20 @@ fun TopBarVistaLista(
                 color = Color.Black)
         },
         actions = {
-            if(!viewModel.pantallaAncha) {
+            IconButton(
+                enabled = !viewModel.cargando,
+                onClick = {
+                    viewModel.cargarListaTareas()
+                }
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.baseline_refresh_24),
+                    contentDescription = "Recargar lista"
+                )
+            }
 
+
+            if(!viewModel.pantallaAncha) {
                 IconButton(
                     enabled = !viewModel.pantallaAncha,
                     onClick = {

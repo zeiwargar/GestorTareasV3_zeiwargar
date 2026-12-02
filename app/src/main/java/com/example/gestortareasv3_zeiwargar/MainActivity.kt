@@ -1,5 +1,6 @@
 package com.example.gestortareasv3_zeiwargar
 
+import android.net.http.HttpResponseCache.install
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -24,6 +25,16 @@ import com.example.gestortareasv3_zeiwargar.vistas.VistaConfiguracion
 import com.example.gestortareasv3_zeiwargar.vistas.VistaDetalle
 import com.example.gestortareasv3_zeiwargar.vistas.VistaLista
 import com.example.gestortareasv3_zeiwargar.vistas.VistaMenuPrincipal
+import io.github.jan.supabase.createSupabaseClient
+import io.github.jan.supabase.postgrest.Postgrest
+
+
+val supabase = createSupabaseClient(
+    supabaseUrl = "https://bpdndonhjiysxlpjbtcc.supabase.co",
+    supabaseKey = "sb_publishable_9msJK9NlSLa_Cm8NgV6b-w_ZDlutFXZ"
+) {
+    install(Postgrest)
+}
 
 class MainActivity : ComponentActivity() {
     @RequiresApi(Build.VERSION_CODES.O)
@@ -38,10 +49,10 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun GestorTareasApp() {
+
     val viewModel: TareaViewModel = viewModel()
 
     val isPantallaAncha = LocalConfiguration.current.screenWidthDp >= 600
@@ -55,9 +66,9 @@ fun GestorTareasApp() {
     }
     val gamaColores = if (temaOscuro) darkColorScheme() else lightColorScheme()
 
-    LaunchedEffect(viewModel) {
+//    LaunchedEffect(viewModel) {
         viewModel.iniciar()
-    }
+//    }
 
     MaterialTheme(colorScheme = gamaColores) {
         Surface(

@@ -1,7 +1,11 @@
 package com.example.gestortareasv3_zeiwargar.datos
 
-import java.time.LocalDate
+import kotlinx.serialization.Serializable
+//import java.time.LocalDate  // Este import de LocalDate no es soportado al serializar sin un parseo intermedio
+import kotlinx.datetime.LocalDate //este import de LocalDate permite trabajar con BBDD sin parsear el tipo de dato
 
+
+@Serializable
 data class Tarea(
     val id: Int,
     val nombre: String,
