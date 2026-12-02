@@ -115,9 +115,11 @@ fun GestorTareasApp() {
     }
     val gamaColores = if (temaOscuro) darkColorScheme() else lightColorScheme()
 
+    if (!viewModel.cargando) {
 //    LaunchedEffect(viewModel) {
         viewModel.iniciar()
 //    }
+    }
 
     MaterialTheme(colorScheme = gamaColores) {
         Surface(

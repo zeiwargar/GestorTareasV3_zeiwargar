@@ -34,7 +34,7 @@ private val Context.configuracionDataStore by preferencesDataStore(name = "confi
 private val CLAVE_TEMA = stringPreferencesKey("tema")
 
 class TareaViewModel(application: Application) : AndroidViewModel(application) {
-    var cargando by mutableStateOf(true)
+    var cargando by mutableStateOf(false)
         private set
     var mensajeError by mutableStateOf<String?>(null)
         private set
@@ -87,6 +87,7 @@ class TareaViewModel(application: Application) : AndroidViewModel(application) {
 
     fun filtrar(filtro: String) {
 
+
             var listaFiltrada: List<Tarea>
 
             cargarListaTareas()
@@ -101,6 +102,7 @@ class TareaViewModel(application: Application) : AndroidViewModel(application) {
             }
 
             listaTareas = listaFiltrada
+
     }
 
     fun cargarListaTareas() {
